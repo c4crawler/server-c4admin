@@ -1,0 +1,65 @@
+[project]
+name = "server-c4admin"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+classifiers = [
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+]
+dependencies = [
+  "dj3admin>=0.1",
+  "django>=6.1.4",
+  "gevent>=26.9",
+  "gunicorn>=27.0.1",
+  "psycopg2-binary>=2.9.13",
+  "python-json-logger>=4.2",
+]
+
+[dependency-groups]
+dev = [
+  "coverage>=7.18",
+  "django-stubs>=6.1.3",
+  "mypy>=2.5",
+  "poethepoet>=0.49",
+  "pyproject-fmt>=2.31.6",
+  "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length = 120
+src = [
+  "c4admin",
+]
+exclude = [ "*/migrations/" ]
+
+[tool.mypy]
+mypy_path = [
+  "c4admin",
+]
+files = [
+  "c4admin",
+]
+# flat 布局：代码以 c4admin/ 目录为源根，且包不带项目前缀，
+# explicit_package_bases 避免与外层 c4admin 目录发生重复模块映射
+explicit_package_bases = true
+
+[tool.poe]
+executor.type = "uv"
+tasks.format.sequence = [ { cmd = "ruff format" }, { cmd = "pyproject-fmt pyproject.toml" } ]
+tasks.format.help = "Format code with ruff, format pyproject.toml"
+tasks.lint.sequence = [ { cmd = "ruff check --fix" }, { cmd = "mypy" } ]
+tasks.lint.help = "Run ruff and mypy checks"
+tasks.makemigrations.shell = "cd c4admin && python3 manage.py makemigrations"
+tasks.makemigrations.executor = "simple"
+tasks.makemigrations.help = "Django makemigrations"
+tasks.migrate.shell = "cd c4admin && python3 manage.py migrate"
+tasks.migrate.executor = "simple"
+tasks.migrate.help = "Django migrate"
+tasks.runserver.shell = "cd c4admin && python3 manage.py runserver"
+tasks.runserver.executor = "simple"
+tasks.runserver.help = "Django runserver"

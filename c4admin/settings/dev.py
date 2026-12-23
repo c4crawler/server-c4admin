@@ -1,4 +1,4 @@
-from .config import *
+from .base import *
 
 LOGGING["handlers"]["console"]["formatter"] = "text"
 

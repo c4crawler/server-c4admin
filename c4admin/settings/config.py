@@ -33,7 +33,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     # 本项目apps
-    "user",
+    "users",
     "sites",
 ]
 
@@ -128,7 +128,11 @@ LOGGING: dict = {
     },
 }
 
-AUTH_USER_MODEL = "user.User"
+AUTH_USER_MODEL = "users.User"
+
+PASSWORD_HASHERS = [
+    "sites.password_hashers.FastPBKDF2Hasher",
+]
 
 # 以下按需自定义
 

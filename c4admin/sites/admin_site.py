@@ -7,9 +7,9 @@ from django.contrib.auth.apps import AuthConfig
 from django.contrib.auth.models import Group
 from django.utils.translation import gettext_lazy
 
-from user.admin import UserAdmin
-from user.apps import UserConfig
-from user.models import User
+from users.admin import UserAdmin
+from users.apps import UsersConfig
+from users.models import User
 
 
 class C4AdminSite(OrderedAdminSite):
@@ -19,7 +19,7 @@ class C4AdminSite(OrderedAdminSite):
     site_header = gettext_lazy("C4后台")
 
     ordered_apps: ClassVar[dict] = {
-        UserConfig: {
+        UsersConfig: {
             "index": 9,
             "models": {
                 User: {"index": 1},

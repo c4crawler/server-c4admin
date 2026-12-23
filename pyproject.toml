@@ -31,18 +31,22 @@ dev = [
 ]
 
 [tool.ruff]
-src = [
-    "c4admin",
-]
-exclude = [
-    "*/migrations/"
-]
 line-length = 120
-
-[tool.mypy]
-packages = [
+src = [
   "c4admin",
 ]
+exclude = [ "*/migrations/" ]
+
+[tool.mypy]
+mypy_path = [
+  "c4admin",
+]
+files = [
+  "c4admin",
+]
+# flat 布局：代码以 c4admin/ 目录为源根，且包不带项目前缀，
+# explicit_package_bases 避免与外层 c4admin 目录发生重复模块映射
+explicit_package_bases = true
 
 [tool.poe]
 executor.type = "uv"

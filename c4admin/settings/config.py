@@ -108,7 +108,7 @@ _LOGGING_FORMATTER = {
     "datefmt": "%Y-%m-%d %H:%M:%S",
 }
 
-LOGGING = {
+LOGGING: dict = {
     "version": 1,
     "disable_existing_loggers": False,
     "formatters": {

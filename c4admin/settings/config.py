@@ -40,6 +40,9 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    # 本项目apps
+    'user',
+    'sites',
 ]
 
 MIDDLEWARE = [
@@ -138,14 +141,17 @@ LOGGING = {
     },
 }
 
+AUTH_USER_MODEL = 'user.User'
 
 # 以下按需自定义
 
 # Email
 
 MAILERS = {
+    'default': {
+        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+    },
 }
-
 # Database
 
 DATABASES = {

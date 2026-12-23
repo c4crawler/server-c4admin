@@ -20,6 +20,21 @@ dev = [
   "mypy>=2.5",
   "poethepoet>=0.49",
   "pyproject-fmt>=2.31.6",
-  "pyright>=1.1.414",
   "ruff>=0.17.8",
 ]
+
+[tool.poe]
+executor.type = "uv"
+tasks.format.sequence = [ { cmd = "ruff format" }, { cmd = "pyproject-fmt pyproject.toml" } ]
+tasks.format.help = "Format code with ruff, format pyproject.toml"
+tasks.lint.sequence = [ { cmd = "ruff check --fix" }, { cmd = "mypy" }]
+tasks.lint.help = "Run ruff and mypy checks"
+tasks.makemigrations.shell = "cd c4admin && python3 manage.py makemigrations"
+tasks.makemigrations.executor = "simple"
+tasks.makemigrations.help = "Django makemigrations"
+tasks.migrate.shell = "cd c4admin && python3 manage.py migrate"
+tasks.migrate.executor = "simple"
+tasks.migrate.help = "Django migrate"
+tasks.runserver.shell = "cd c4admin && python3 manage.py runserver"
+tasks.runserver.executor = "simple"
+tasks.runserver.help = "Django runserver"

@@ -14,12 +14,12 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-from django.urls import path
+
 from django.conf import settings
 from django.conf.urls.static import static
-
+from django.urls import path
 from sites.admin_site import c4admin_site
 
 urlpatterns = [
-    path('admin/', c4admin_site.urls),
+    path("admin/", c4admin_site.urls),
 ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

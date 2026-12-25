@@ -11,8 +11,5 @@ def _generate_secret_key() -> str:
 
 
 class User(AbstractUser):
-    uid = models.UUIDField(verbose_name=_("uid"), unique=True, default=uuid)
+    uid = models.UUIDField(verbose_name=_("uid"), unique=True, default=uuid.uuid4)
     secret_key = models.CharField(verbose_name=_("密钥"), max_length=128, unique=True, default=_generate_secret_key)
-
-    class Meta(AbstractUser.Meta):
-        db_table = "user"

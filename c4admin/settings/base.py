@@ -33,7 +33,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     # 本项目apps
-    "users",
+    "c4auth",
     "sites",
 ]
 
@@ -128,7 +128,7 @@ LOGGING: dict = {
     },
 }
 
-AUTH_USER_MODEL = "users.User"
+AUTH_USER_MODEL = "c4auth.User"
 
 PASSWORD_HASHERS = [
     "sites.password_hashers.FastPBKDF2Hasher",
@@ -156,4 +156,8 @@ DATABASES = {
         "ENGINE": "django.db.backends.sqlite3",
         "NAME": BASE_DIR / "db.sqlite3",
     }
+}
+
+REDIS: dict = {
+    "default": {},
 }

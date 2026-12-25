@@ -12,6 +12,7 @@ classifiers = [
   "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
+  "a3redis>=1",
   "dj3admin>=0.1",
   "django>=6.1.4",
   "gevent>=26.9",

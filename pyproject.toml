@@ -48,6 +48,13 @@ files = [
 # flat 布局：代码以 c4admin/ 目录为源根，且包不带项目前缀，
 # explicit_package_bases 避免与外层 c4admin 目录发生重复模块映射
 explicit_package_bases = true
+plugins = [
+  "mypy_django_plugin.main",
+]
+
+[tool.django-stubs]
+# 插件需要一个具体 settings 模块来分析模型，取自包含的基础配置
+django_settings_module = "settings.base"
 
 [tool.poe]
 executor.type = "uv"

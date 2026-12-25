@@ -158,6 +158,10 @@ DATABASES = {
     }
 }
 
+# 合法的兜底配置：standalone 模式 + 空 init（连接池惰性创建，指向本机默认端口）
 REDIS: dict = {
-    "default": {},
+    "default": {
+        "mode": "standalone",
+        "init": {},
+    },
 }

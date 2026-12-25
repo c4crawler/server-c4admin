@@ -1,8 +1,12 @@
+from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as DjangoUserAdmin
+from django.utils.translation import gettext_lazy as _
+
+from c4auth.caches import SecretKey2PermsCache
 
 
 class UserAdmin(DjangoUserAdmin):
-    readonly_fields = ("uid",)
+    readonly_fields = ("masked_secret_key", "uid")
     ordering = ("-id",)
     list_display = (
         "id",
@@ -13,3 +17,25 @@ class UserAdmin(DjangoUserAdmin):
         "is_staff",
         "uid",
     )
+
+    @admin.display(description=_("密钥"))
+    def masked_secret_key(self, obj):
+        if not obj.secret_key:
+            return ""
+        return f"{obj.secret_key[:10]}..."
+
+    def save_related(self, request, form, formsets, change):
+        # 注意：权限相关字段（groups/user_permissions）是 m2m，
+        # 在 save_related 里的 form.save_m2m() 阶段才落库，
+        # 因此同步缓存必须挂在这里而不是 save_model
+        super().save_related(request, form, formsets, change)
+        SecretKey2PermsCache().sync_by_users([form.instance])
+
+    def delete_model(self, request, obj):
+        super().delete_model(request, obj)
+        SecretKey2PermsCache().delete_by_users([obj])
+
+    def delete_queryset(self, request, queryset):
+        users = list(queryset)
+        super().delete_queryset(request, queryset)
+        SecretKey2PermsCache().delete_by_users(users)

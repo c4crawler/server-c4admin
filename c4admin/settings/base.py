@@ -104,7 +104,7 @@ STATIC_ROOT = "/data/c4admin/static/"
 # LOGGING
 
 _LOGGING_FORMATTER = {
-    "format": "%(asctime)s | %(levelname)-8s | pid:%(process)d | %(name)s | %(filename)s:%(lineno)d | %(message)s",
+    "format": "%(asctime)s | %(levelname)-8s | pid:%(process)d | %(name)s | %(message)s",
     "datefmt": "%Y-%m-%d %H:%M:%S",
 }
 

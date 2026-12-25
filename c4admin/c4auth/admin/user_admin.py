@@ -6,7 +6,7 @@ from c4auth.caches import SecretKey2PermsCache
 
 
 class UserAdmin(DjangoUserAdmin):
-    readonly_fields = ("masked_secret_key", "uid")
+    readonly_fields = ("secret_key", "uid")
     ordering = ("-id",)
     list_display = (
         "id",
@@ -15,6 +15,7 @@ class UserAdmin(DjangoUserAdmin):
         "first_name",
         "last_name",
         "is_staff",
+        "masked_secret_key",
         "uid",
     )
 

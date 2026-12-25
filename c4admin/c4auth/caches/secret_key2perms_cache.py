@@ -10,7 +10,7 @@ logger = logging.getLogger(__name__)
 
 
 class SecretKey2PermsCache:
-    _main_key_prefix = "c4auth:sk2perms:"
+    _main_key_prefix = "c4auth:sk2perms"
 
     def _save(self, sk2perms: dict[str, set[str]]):
         if len(sk2perms) == 0:
@@ -25,7 +25,7 @@ class SecretKey2PermsCache:
                 pipe.sadd(main_key, *perms)
         pipe.execute()
 
-        logger.info(f"Batch save {len(sk2perms)} sk2perms to cache.")
+        logger.info(f"Batch sync {len(sk2perms)} sk2perms to cache.")
 
     def sync_by_users(self, users: Iterable[User]):
         sk2perms: dict[str, set[str]] = {}

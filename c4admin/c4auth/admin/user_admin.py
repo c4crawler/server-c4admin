@@ -14,6 +14,7 @@ class UserAdmin(DjangoUserAdmin):
     readonly_fields = ("secret_key", "uid")
     fieldsets = _build_fieldsets()
     ordering = ("-id",)
+    actions = ("sync_secret_key_cache",)
     list_display = (
         "id",
         "username",
@@ -30,6 +31,12 @@ class UserAdmin(DjangoUserAdmin):
         if not obj.secret_key:
             return ""
         return f"{obj.secret_key[:10]}..."
+
+    @admin.action(description=_("同步 SecretKey 缓存"))
+    def sync_secret_key_cache(self, request, queryset):
+        # 手动修复缓存与 DB 不一致时使用（如钩子覆盖不到的变更路径）
+        SecretKeyCache().sync_by_users(list(queryset), is_delete=False, ignore_user_info=False)
+        self.message_user(request, _("已同步 %(count)d 个用户的缓存。") % {"count": queryset.count()})
 
     def save_related(self, request, form, formsets, change):
         # 注意：权限相关字段（groups/user_permissions）是 m2m，

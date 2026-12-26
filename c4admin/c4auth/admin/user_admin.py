@@ -36,13 +36,13 @@ class UserAdmin(DjangoUserAdmin):
         # 在 save_related 里的 form.save_m2m() 阶段才落库，
         # 因此同步缓存必须挂在这里而不是 save_model
         super().save_related(request, form, formsets, change)
-        SecretKey2PermsCache().sync_by_users([form.instance])
+        SecretKeyCache().sync_by_users([form.instance], is_delete=False, ignore_user_info=False)
 
     def delete_model(self, request, obj):
         super().delete_model(request, obj)
-        SecretKey2PermsCache().delete_by_users([obj])
+        SecretKeyCache().sync_by_users([obj], is_delete=True, ignore_user_info=False)
 
     def delete_queryset(self, request, queryset):
-        users = list(queryset)
         super().delete_queryset(request, queryset)
-        SecretKey2PermsCache().delete_by_users(users)
+        SecretKeyCache().sync_by_users(list(queryset), is_delete=True, ignore_user_info=False)
+

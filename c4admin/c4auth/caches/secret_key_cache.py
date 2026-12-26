@@ -39,7 +39,8 @@ class SecretKeyCache:
 
         logger.info(f"Batch {'delete' if is_delete else 'sync'} [{valid_count}/{len(users)}] sk2perms to cache.")
 
-    def sync_by_users(self, users: list[User], is_delete: bool, ignore_user_info: bool = True):
+    def sync_by_users(self, users: list[User], is_delete: bool = False, ignore_user_info: bool = True):
+        # is_delete表示要清空用户信息，只有在用户相关操作时才会使用
         # group等相关更新时，不会影响到user_info，可以ignore
         if len(users) == 0:
             logger.info("Zero users to sync.")

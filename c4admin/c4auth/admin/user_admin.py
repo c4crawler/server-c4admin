@@ -43,6 +43,6 @@ class UserAdmin(DjangoUserAdmin):
         SecretKeyCache().sync_by_users([obj], is_delete=True, ignore_user_info=False)
 
     def delete_queryset(self, request, queryset):
+        users = list(queryset)
         super().delete_queryset(request, queryset)
-        SecretKeyCache().sync_by_users(list(queryset), is_delete=True, ignore_user_info=False)
-
+        SecretKeyCache().sync_by_users(users, is_delete=True, ignore_user_info=False)

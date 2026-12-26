@@ -818,6 +818,7 @@ dependencies = [
     { name = "gunicorn" },
     { name = "psycopg2-binary" },
     { name = "python-json-logger" },
+    { name = "redis" },
 ]
 
 [package.dev-dependencies]
@@ -832,13 +833,14 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "a3redis", specifier = ">=1.0.0" },
+    { name = "a3redis", specifier = ">=1" },
     { name = "dj3admin", specifier = ">=0.1" },
     { name = "django", specifier = ">=6.1.4" },
     { name = "gevent", specifier = ">=26.9" },
     { name = "gunicorn", specifier = ">=27.0.1" },
     { name = "psycopg2-binary", specifier = ">=2.9.13" },
     { name = "python-json-logger", specifier = ">=4.2" },
+    { name = "redis", specifier = ">=8.2.1" },
 ]
 
 [package.metadata.requires-dev]

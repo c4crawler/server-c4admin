@@ -2,11 +2,17 @@ from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as DjangoUserAdmin
 from django.utils.translation import gettext_lazy as _
 
-from c4auth.caches import SecretKey2PermsCache
+from c4auth.caches import SecretKeyCache
+
+
+def _build_fieldsets() -> tuple:
+    parent_fieldsets = tuple(DjangoUserAdmin.fieldsets or ())
+    return ((None, {"fields": ("username", "password", "secret_key", "uid")}),) + parent_fieldsets[1:]
 
 
 class UserAdmin(DjangoUserAdmin):
     readonly_fields = ("secret_key", "uid")
+    fieldsets = _build_fieldsets()
     ordering = ("-id",)
     list_display = (
         "id",

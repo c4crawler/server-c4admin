@@ -1,3 +1,3 @@
-from .secret_key2perms_cache import SecretKey2PermsCache
+from .secret_key_cache import SecretKeyCache
 
-__all__ = ["SecretKey2PermsCache"]
+__all__ = ["SecretKeyCache"]

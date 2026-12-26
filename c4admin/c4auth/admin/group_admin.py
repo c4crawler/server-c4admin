@@ -1,6 +1,6 @@
 from django.contrib.auth.admin import GroupAdmin as DjangoGroupAdmin
 
-from c4auth.caches import SecretKey2PermsCache
+from c4auth.caches import SecretKeyCache
 from c4auth.models import User
 
 

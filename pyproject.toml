@@ -12,12 +12,14 @@ classifiers = [
   "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
+  "a3redis>=1",
   "dj3admin>=0.1",
   "django>=6.1.4",
   "gevent>=26.9",
   "gunicorn>=27.0.1",
   "psycopg2-binary>=2.9.13",
   "python-json-logger>=4.2",
+  "redis>=8.2.1",
 ]
 
 [dependency-groups]
@@ -47,6 +49,13 @@ files = [
 # flat 布局：代码以 c4admin/ 目录为源根，且包不带项目前缀，
 # explicit_package_bases 避免与外层 c4admin 目录发生重复模块映射
 explicit_package_bases = true
+plugins = [
+  "mypy_django_plugin.main",
+]
+
+[tool.django-stubs]
+# 插件需要一个具体 settings 模块来分析模型，取自包含的基础配置
+django_settings_module = "settings.base"
 
 [tool.poe]
 executor.type = "uv"
@@ -63,3 +72,6 @@ tasks.migrate.help = "Django migrate"
 tasks.runserver.shell = "cd c4admin && python3 manage.py runserver"
 tasks.runserver.executor = "simple"
 tasks.runserver.help = "Django runserver"
+tasks.makemessages.shell = "cd c4admin && python3 manage.py makemessages -l en"
+tasks.makemessages.executor = "simple"
+tasks.makemessages.help = "Django makemessages"

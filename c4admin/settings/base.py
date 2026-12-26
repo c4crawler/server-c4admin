@@ -33,7 +33,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     # 本项目apps
-    "users",
+    "c4auth",
     "sites",
 ]
 
@@ -104,7 +104,7 @@ STATIC_ROOT = "/data/c4admin/static/"
 # LOGGING
 
 _LOGGING_FORMATTER = {
-    "format": "%(asctime)s | %(levelname)-8s | pid:%(process)d | %(name)s | %(filename)s:%(lineno)d | %(message)s",
+    "format": "%(asctime)s | %(levelname)-8s | pid:%(process)d | %(name)s | %(message)s",
     "datefmt": "%Y-%m-%d %H:%M:%S",
 }
 
@@ -128,7 +128,7 @@ LOGGING: dict = {
     },
 }
 
-AUTH_USER_MODEL = "users.User"
+AUTH_USER_MODEL = "c4auth.User"
 
 PASSWORD_HASHERS = [
     "sites.password_hashers.FastPBKDF2Hasher",
@@ -156,4 +156,12 @@ DATABASES = {
         "ENGINE": "django.db.backends.sqlite3",
         "NAME": BASE_DIR / "db.sqlite3",
     }
+}
+
+# 合法的兜底配置：standalone 模式 + 空 init（连接池惰性创建，指向本机默认端口）
+REDIS: dict = {
+    "default": {
+        "mode": "standalone",
+        "init": {},
+    },
 }

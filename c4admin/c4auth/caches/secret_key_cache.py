@@ -15,14 +15,13 @@ class SecretKeyCache:
 
     def _sync_sk2user_info(self, users: list[User], is_delete: bool, pipe: Pipeline | ClusterPipeline):
         # 为了省main_key个数，所以用hkey去做保存，pk与is_active用于普通服务排查用户是否有效
+        # value: pk|is_active
         for user in users:
             sk = user.secret_key
             if is_delete:
-                pipe.hdel(self._mk_sk2user_info, f"is_active:{sk}")
-                pipe.hdel(self._mk_sk2user_info, f"pk:{sk}")
+                pipe.hdel(self._mk_sk2user_info, sk)
             else:
-                pipe.hset(self._mk_sk2user_info, f"pk:{sk}", str(user.pk))
-                pipe.hset(self._mk_sk2user_info, f"is_active:{sk}", "1" if user.is_active else "0")
+                pipe.hset(self._mk_sk2user_info, sk, f"{user.pk}|{int(user.is_active)}")
 
         logger.info(f"Batch {'delete' if is_delete else 'sync'} {len(users)} sk2user_info to cache.")
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:50+0800\n"
+"POT-Creation-Date: 2026-12-26 16:57+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,14 +18,28 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: c4auth/apps.py:7
+#: c4auth/admin/group_admin.py:12 c4auth/admin/user_admin.py:35
+msgid "同步 SecretKey 缓存"
+msgstr "Sync SecretKey cache"
+
+#: c4auth/admin/group_admin.py:20
+#, python-format
+msgid "已同步 %(count)d 个组、共 %(user_count)d 个用户的缓存。"
+msgstr "Cache synced: %(count)d groups, %(user_count)d users."
+
+#: c4auth/admin/user_admin.py:29 c4auth/models/user.py:15
+msgid "密钥"
+msgstr "secret key"
+
+#: c4auth/admin/user_admin.py:39
+#, python-format
+msgid "已同步 %(count)d 个用户的缓存。"
+msgstr "Cache synced: %(count)d users."
+
+#: c4auth/apps.py:9
 msgid "鉴权"
 msgstr "auth"
 
 #: c4auth/models/user.py:14
 msgid "uid"
 msgstr "uid"
-
-#: c4auth/models/user.py:15
-msgid "密钥"
-msgstr "secret key"

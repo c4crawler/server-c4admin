@@ -9,6 +9,9 @@ from django.utils.translation import gettext_lazy
 from c4auth.admin import GroupAdmin, UserAdmin
 from c4auth.apps import C4AuthConfig
 from c4auth.models import User
+from c4conf.admin import ConfAdmin
+from c4conf.apps import C4ConfConfig
+from c4conf.models import Conf
 
 
 class C4AdminSite(OrderedAdminSite):
@@ -18,6 +21,12 @@ class C4AdminSite(OrderedAdminSite):
     site_header = gettext_lazy("C4后台")
 
     ordered_apps: ClassVar[dict] = {
+        C4ConfConfig: {
+            "index": 4,
+            "models": {
+                Conf: {"index": 1},
+            },
+        },
         C4AuthConfig: {
             "index": 9,
             "models": {
@@ -35,5 +44,6 @@ class C4AdminSite(OrderedAdminSite):
 
 c4admin_site = C4AdminSite(name="c4admin")
 
+c4admin_site.register(Conf, ConfAdmin)
 c4admin_site.register(User, UserAdmin)
 c4admin_site.register(Group, GroupAdmin)

@@ -32,10 +32,13 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    # 三方
+    "jsoneditor",
+
     # 本项目apps
     "c4conf",
     "c4auth",
-    "platform",
+    "site_config",
 ]
 
 MIDDLEWARE = [
@@ -132,11 +135,11 @@ LOGGING: dict = {
 AUTH_USER_MODEL = "c4auth.User"
 
 PASSWORD_HASHERS = [
-    "platform.password_hashers.FastPBKDF2Hasher",
+    "site_config.password_hashers.FastPBKDF2Hasher",
 ]
 
 DATABASE_ROUTERS = [
-    'platform.db_router.DBRouter'
+    'site_config.db_router.DBRouter'
 ]
 
 # 以下按需自定义

@@ -11,3 +11,6 @@ class Conf(models.Model):
     class Meta:
         verbose_name = _("配置")
         verbose_name_plural = _("配置")
+
+    def __str__(self) -> str:
+        return self.main_key

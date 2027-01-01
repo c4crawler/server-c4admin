@@ -15,6 +15,7 @@ dependencies = [
   "a3redis>=1",
   "dj3admin>=0.1",
   "django>=6.1.4",
+  "django-jsoneditor>=0.2.4",
   "gevent>=26.9",
   "gunicorn>=27.0.1",
   "psycopg2-binary>=2.9.13",

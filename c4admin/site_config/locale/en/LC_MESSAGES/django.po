@@ -18,10 +18,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: platform/admin_site.py:17
+#: site_config/admin_site.py:17
 msgid "C4管理"
 msgstr "C4 site admin"
 
-#: platform/admin_site.py:18
+#: site_config/admin_site.py:18
 msgid "C4后台"
 msgstr "C4 administration"

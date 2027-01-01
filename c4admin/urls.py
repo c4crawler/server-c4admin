@@ -19,7 +19,7 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.urls import path
 
-from platform.admin_site import c4admin_site
+from site_config.admin_site import c4admin_site
 
 urlpatterns = [
     path("admin/", c4admin_site.urls),

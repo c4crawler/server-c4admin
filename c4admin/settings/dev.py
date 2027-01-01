@@ -21,7 +21,7 @@ DATABASES = {
         "NAME": "c4conf",
         "USER": "pg-user",
         "PASSWORD": "pg-pass",
-    }
+    },
 }
 
 REDIS = {

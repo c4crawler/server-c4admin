@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 from c4conf.apps import C4ConfConfig
 
 

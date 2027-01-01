@@ -34,7 +34,6 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     # 三方
     "jsoneditor",
-
     # 本项目apps
     "c4conf",
     "c4auth",
@@ -138,9 +137,7 @@ PASSWORD_HASHERS = [
     "site_config.password_hashers.FastPBKDF2Hasher",
 ]
 
-DATABASE_ROUTERS = [
-    'site_config.db_router.DBRouter'
-]
+DATABASE_ROUTERS = ["site_config.db_router.DBRouter"]
 
 # 以下按需自定义
 

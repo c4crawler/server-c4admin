@@ -5,8 +5,14 @@ from jsoneditor.forms import JSONEditor
 
 
 class ConfAdmin(admin.ModelAdmin):
-    list_display = ('id', 'main_key', 'member_count', 'created_time', 'updated_time',)
-    search_fields = ("main_key", )
+    list_display = (
+        "id",
+        "main_key",
+        "member_count",
+        "created_time",
+        "updated_time",
+    )
+    search_fields = ("main_key",)
     ordering = ("-id",)
     list_per_page = 20
 
@@ -17,7 +23,7 @@ class ConfAdmin(admin.ModelAdmin):
     formfield_overrides = {
         JSONField: {
             "widget": JSONEditor(
-                init_options={"mode": "code", "modes": ['tree', 'code', 'view']},
+                init_options={"mode": "code", "modes": ["tree", "code", "view"]},
                 ace_options={"readOnly": False},
             )
         }

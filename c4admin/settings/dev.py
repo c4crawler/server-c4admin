@@ -13,6 +13,14 @@ DATABASES = {
         "NAME": "c4auth",
         "USER": "pg-user",
         "PASSWORD": "pg-pass",
+    },
+    "c4conf": {
+        "ENGINE": "django.db.backends.postgresql",
+        "HOST": "127.0.0.1",
+        "PORT": 5432,
+        "NAME": "c4conf",
+        "USER": "pg-user",
+        "PASSWORD": "pg-pass",
     }
 }
 

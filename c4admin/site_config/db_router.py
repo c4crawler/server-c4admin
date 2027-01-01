@@ -1,8 +1,10 @@
+from typing import ClassVar
+
 from c4conf.apps import C4ConfConfig
 
 
 class DBRouter:
-    independent_app_labels = {
+    independent_app_labels: ClassVar[set] = {
         C4ConfConfig.name,
     }
 
